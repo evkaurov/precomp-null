@@ -67,7 +67,7 @@
     const SELECTOR = [
         '.logo', '.hero h1', '.hero .sub', '.hero .lead', '.layers',
         '.section-title-wrapper', '.tool-card', '.step', '.rules li', '.pill', '.ask',
-        '.viewer', '.seam-toggle', '.more'
+        '.viewer', '.seam-toggle', '.more', '.tags', '.agent'
     ].join(',');
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
