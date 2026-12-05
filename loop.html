@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бесшовный луп лебедя — Precomp_Null</title>
+<link rel="icon" type="image/svg+xml" href="assets/kaurov-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/precomp.css?v=1">
+<link rel="stylesheet" href="assets/glitch.css?v=1">
+<style>
+.band { padding: clamp(32px, 6vw, 64px) max(5vw, 16px); }
+.band:first-child { padding-top: calc(env(safe-area-inset-top, 0px) + clamp(40px, 7vw, 72px)); }
+.band:last-child { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); }
+.wrap { max-width: 1040px; margin-inline: auto; }
+.hero h1 { max-width: 760px; }
+.hero .lead { max-width: 640px; }
+
+/* Панель над роликами: переключатель и отсчёт до стыка */
+.bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 36px 0 14px; flex-wrap: wrap; }
+.seam-toggle { display: inline-flex; border: 1px solid #444; border-radius: 999px; padding: 3px; }
+.seam-toggle button { font: inherit; font-size: 14px; color: #c3c3c3; background: none; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.seam-toggle button.on { background: #fff; color: #151515; }
+/* Отсчёт до стыка — плашкой поверх ролика */
+.badge { position: absolute; left: 50%; top: 8%; transform: translateX(-50%); z-index: 2; padding: 4px 12px; border-radius: 8px; font-size: clamp(13px, 2.2vw, 18px); font-weight: 700; white-space: nowrap; color: #fff; background: rgba(21,21,21,.75); font-variant-numeric: tabular-nums; pointer-events: none; }
+.badge:empty { display: none; }
+.frame.hit .badge { background: var(--orange); }
+
+.views { max-width: 760px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 20px); }
+.viewer { padding: clamp(8px, 1.4vw, 12px); align-content: start; gap: 0; }
+.vh { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 2px 10px; font-size: 14px; color: var(--soft); }
+.chip { font-size: 12px; letter-spacing: .04em; padding: 3px 12px; border-radius: 999px; color: #fff; font-weight: 500; }
+.bad .chip { background: var(--orange); } .good .chip { background: var(--blue); }
+.frame { position: relative; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #000; transition: opacity .15s; }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.frame.fade { opacity: .12; }
+.play { position: absolute; inset: 0; display: none; place-items: center; background: rgba(0,0,0,.4); border: 0; color: #fff; font-size: 40px; cursor: pointer; }
+.paused .play { display: grid; }
+/* Таймлайн лупа: серый клип, метка стыка, белая головка */
+.tl { position: relative; height: 22px; margin-top: 10px; border-bottom: 1px solid var(--line); }
+.tl .clip { position: absolute; top: 4px; bottom: 4px; left: 0; right: 0; background: #2a2a2a; }
+.tl .seam { position: absolute; top: 4px; bottom: 4px; width: 6px; right: 0; background: #555; }
+.slow .tl .seam { right: auto; left: calc(50% - 3px); }
+.tl .seam.near, .tl .seam.hit { background: var(--orange); }
+.tl .head { position: absolute; top: -4px; bottom: -4px; width: 1px; background: #fff; left: 0; }
+.cap { font-size: 14px; margin-top: 10px; padding-inline: 2px; }
+.note { font-size: 13px; color: var(--dim); margin-top: 16px; }
+
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cards3 .tool-card__info { padding: 22px; }
+.cards3 .num { margin-bottom: 16px; }
+.need { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.rules li { font-size: 16px; }
+.ask { display: inline-block; margin-top: 16px; padding: 6px 14px; border: 1px solid #444; border-radius: 999px; font-size: 15px; color: #fff; }
+@media (max-width: 720px) {
+    .cards3, .need { grid-template-columns: minmax(0, 1fr); }
+    .vh .hint { display: none; }
+    .cap { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap hero">
+    <a href="index.html"><img class="logo" src="assets/kaurov-logo.svg" alt="Kaurov"></a>
+    <h1>Бесшовный луп из сгенерированного видео</h1>
+    <p class="sub">Находка из проекта «Голос Белого Царства»</p>
+    <p class="lead">Нейросеть даёт красивый пролёт лебедя, но первый и последний кадр не совпадают, и на стыке луп дёргается. Чиним без Mesh Warp и ручной подгонки.</p>
+
+    <div class="bar-top">
+        <div class="seam-toggle" role="group" aria-label="Что показать">
+            <button type="button" class="on" data-mode="full">Весь луп</button>
+            <button type="button" data-mode="slow">Стык замедленно</button>
+        </div>
+    </div>
+
+    <div class="views" id="views">
+        <div class="viewer tool-card bad">
+            <div class="vh"><span class="chip">Было</span><span class="hint">рывок на стыке</span></div>
+            <div class="frame"><video muted playsinline preload="auto" poster="media/swan-before.jpg" data-full="media/swan-before.mp4" data-slow="media/swan-before-seam.mp4"></video><span class="badge"></span><button class="play" type="button" aria-label="Играть">▶</button></div>
+            <div class="tl"><span class="clip"></span><span class="seam"></span><span class="head"></span></div>
+            <p class="cap">Просто подрезали: последний кадр не похож на первый, лебедь прыгает.</p>
+        </div>
+        <div class="viewer tool-card good">
+            <div class="vh"><span class="chip">Стало</span><span class="hint">шва не видно</span></div>
+            <div class="frame"><video muted playsinline preload="auto" poster="media/swan-after.jpg" data-full="media/swan-after.mp4" data-slow="media/swan-after-seam.mp4"></video><span class="badge"></span><button class="play" type="button" aria-label="Играть">▶</button></div>
+            <div class="tl"><span class="clip"></span><span class="seam"></span><span class="head"></span></div>
+            <p class="cap">Подрезали и дотянули концовку картой смещения: луп ровный.</p>
+        </div>
+    </div>
+    <p class="note">Настоящие кадры из проекта. Средняя разница кадров на стыке: было 12,7, стало 2,8 — меньше, чем между соседними кадрами (около 3,5).</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+    <div class="section-title"><div class="section-title-wrapper"><span>Как сделано</span></div></div>
+    <div class="cards3">
+        <div class="tool-card"><div class="tool-card__info"><div class="num orange">1</div><h3>Генерируем клип</h3><p>Claude отправляет пролёт лебедя на генерацию. Видео красивое, но начало и конец не стыкуются.</p></div></div>
+        <div class="tool-card"><div class="tool-card__info"><div class="num white">2</div><h3>Подрезаем</h3><p>Находим место ближе к концу, где кадр почти совпадает с первым, и режем там.</p></div></div>
+        <div class="tool-card"><div class="tool-card__info"><div class="num blue">3</div><h3>Дотягиваем картой смещения</h3><p>Claude считает, куда сдвинуть каждую точку последнего кадра, чтобы он совпал с первым, и рисует это в карту. Displacement Map плавно включается за 20 кадров до конца. Mesh Warp не нужен.</p></div></div>
+    </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+    <div class="section-title"><div class="section-title-wrapper"><span>Хотите так же?</span></div></div>
+    <div class="need">
+        <p>Метод спасает большинство сгенерированных лупов, где кадры на стыке почти совпадают.</p>
+        <div>
+            <ul class="rules">
+                <li>Claude или Codex с доступом к файлам на вашем компьютере.</li>
+                <li>After Effects.</li>
+                <li>Рецепт и скрипт агент Жени скинет в Precomp_Null по запросу.</li>
+            </ul>
+            <span class="ask">Напишите в чат: «Скинь рецепт лупа»</span>
+        </div>
+    </div>
+</div></section>
+
+<script>
+// Два ролика играют синхронно. Перед стыком — отсчёт «стык через 3-2-1», в момент стыка — оранжевая рамка.
+(() => {
+    const views = document.getElementById('views');
+    const badges = [...views.querySelectorAll('.badge')];
+    const vids = [...views.querySelectorAll('video')];
+    const frames = [...views.querySelectorAll('.frame')];
+    const seams = [...views.querySelectorAll('.tl .seam')];
+    const heads = [...views.querySelectorAll('.tl .head')];
+    const [slave, master] = vids; // «стало» ведёт, «было» подстраивается
+    const COUNT = 1.5;   // отсчёт начинается за 1,5 с до стыка
+    const FLASH = 0.4;   // рамка «стык» держится 0,4 с
+    let mode = 'full', prevT = 0, loops = 0;
+
+    function load(m) {
+        mode = m;
+        views.classList.toggle('slow', m === 'slow');
+        vids.forEach((v) => { v.src = v.dataset[m]; v.loop = true; v.load(); });
+        loops = 0; prevT = 0;
+        play();
+    }
+    function play() {
+        Promise.all(vids.map((v) => v.play())).then(() => views.classList.remove('paused'))
+            .catch(() => views.classList.add('paused')); // телефон без автозапуска — кнопка ▶
+    }
+    views.querySelectorAll('.play').forEach((b) => b.addEventListener('click', play));
+    document.querySelectorAll('.seam-toggle button').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('.seam-toggle button').forEach((x) => x.classList.toggle('on', x === b));
+        load(b.dataset.mode);
+    }));
+
+    function tick() {
+        const d = master.duration, t = master.currentTime;
+        if (d) {
+            if (t < prevT - d / 2) loops++;
+            prevT = t;
+            if (Math.abs(slave.currentTime - t) > 0.08 && !slave.seeking) slave.currentTime = t;
+            // время до стыка и после него
+            let to, since;
+            if (mode === 'full') { to = d - t; since = loops ? t : Infinity; }
+            else { const s = d / 2; to = t < s ? s - t : Infinity; since = t >= s ? t - s : Infinity; }
+            const hit = since < FLASH, near = !hit && to <= COUNT;
+            const msg = hit ? 'СТЫК' : near ? 'стык через ' + Math.ceil(to / 0.5) : '';
+            badges.forEach((b) => { if (b.textContent !== msg) b.textContent = msg; });
+            frames.forEach((f) => f.classList.toggle('hit', hit));
+            seams.forEach((s) => { s.classList.toggle('hit', hit); s.classList.toggle('near', near); });
+            heads.forEach((h) => { h.style.left = (t / d * 100) + '%'; });
+            // в замедленном куске конец клипа — не стык, а повтор: прячем его затемнением
+            const fade = mode === 'slow' && (t > d - 0.2 || t < 0.15);
+            frames.forEach((f) => f.classList.toggle('fade', fade));
+        }
+        requestAnimationFrame(tick);
+    }
+    load('full');
+    requestAnimationFrame(tick);
+})();
+</script>
+<script src="assets/glitch.js?v=1"></script>
+</body>
+</html>
