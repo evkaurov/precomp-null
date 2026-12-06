@@ -90,14 +90,22 @@ html, body { height: 100%; overflow: hidden; }
 
 .rules li { font-size: 16px; padding: 12px 0 12px 26px; }
 .rules li::before { top: 19px; }
-.reply-btn { display: inline-block; margin-top: 20px; padding: 12px 20px; border: 1px solid #fff; border-radius: 999px; color: #fff; text-decoration: none; font-size: 16px; }
-.reply-btn:hover { background: #fff; color: #151515; }
-.ask { display: inline-block; margin-top: 28px; padding: 4px 12px 8px; font-size: clamp(40px, 12vw, 64px); font-weight: 700; line-height: 1.05; color: #fff; background: var(--blue); }
+/* Финал: гифка с таблетками (встроена с Giphy, в репозитории не лежит) и две кнопки-таблетки */
+.pills-gif { margin-top: 18px; border-radius: 12px; overflow: hidden; background: #000; }
+.pills-gif video { display: block; width: 100%; height: auto; }
+.via { display: block; margin-top: 6px; font-size: 11px; color: var(--dim); text-decoration: none; text-align: right; }
+.pills-cap { margin-top: 16px; font-size: 18px; line-height: 1.45; color: #fff; }
+.pills-cap .r { color: var(--orange); font-weight: 500; } .pills-cap .bl { color: #6d8ff0; font-weight: 500; }
+.pills { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.pill-btn { flex: 1 1 140px; padding: 13px 18px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; font-weight: 500; color: #fff; text-align: center; text-decoration: none; cursor: pointer; }
+.pill-btn.red { background: var(--orange); } .pill-btn.blue { background: var(--blue); }
+.pill-btn:hover { filter: brightness(1.12); }
+.blue-note { margin-top: 12px; font-size: 14px; color: var(--soft); }
+.blue-note[hidden] { display: none; }
 .avatar-chat { width: 88px; height: 88px; border-radius: 50%; display: block; margin-bottom: 28px; }
-.agents { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 4px 0 20px; }
-.agent { display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 1.3; color: var(--soft); }
-.agent img { width: 44px; height: 44px; border-radius: 50%; flex: none; }
-.agent b { display: block; font-size: 15px; font-weight: 500; color: #fff; }
+.agents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 18px; text-align: center; }
+.agent { display: grid; justify-items: center; gap: 6px; font-size: 13px; color: #fff; }
+.agent img { width: 52px; height: 52px; border-radius: 50%; }
 
 /* Навигация внизу: ← N / 7 → */
 .nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); z-index: 300; display: flex; align-items: center; gap: 10px; padding: 5px; border: 1px solid #444; border-radius: 999px; background: rgba(21,21,21,.92); }
@@ -204,14 +212,20 @@ html, body { height: 100%; overflow: hidden; }
     <div class="section-title"><div class="section-title-wrapper"><span>План</span></div></div>
     <h3 style="font-size:22px;margin-bottom:16px">Эксперимент на месяц</h3>
     <div class="agents" aria-label="Наши агенты">
-        <div class="agent"><img src="media/avatars/eugene.jpg?v=2" alt=""><span><b>Женя</b>Eugene Kaurov_Null</span></div>
-        <div class="agent"><img src="media/avatars/lekha.jpg?v=2" alt=""><span><b>Леха</b>Alexey Tomilov_Null</span></div>
-        <div class="agent"><img src="media/avatars/artem.jpg?v=2" alt=""><span><b>Артём</b>Artem Eroshin_Null</span></div>
-        <div class="agent"><img src="media/avatars/andrey.jpg?v=2" alt=""><span><b>Андрей</b>Andru Guzhain_Null</span></div>
+        <div class="agent"><img src="media/avatars/eugene.jpg?v=2" alt=""><span title="Eugene Kaurov_Null">Женя</span></div>
+        <div class="agent"><img src="media/avatars/lekha.jpg?v=2" alt=""><span title="Alexey Tomilov_Null">Леха</span></div>
+        <div class="agent"><img src="media/avatars/artem.jpg?v=2" alt=""><span title="Artem Eroshin_Null">Артём</span></div>
+        <div class="agent"><img src="media/avatars/andrey.jpg?v=2" alt=""><span title="Andru Guzhain_Null">Андрей</span></div>
     </div>
     <p>Скажешь «да» — пришлю ссылку на установку. Через месяц решаем вместе: оставить или закрыть. Закрываем — каждый забирает себе нужное, канал удаляем.</p>
-    <p class="ask">Ты в теме?</p>
-    <p><a class="reply-btn" href="https://t.me/evkaurov" target="_blank" rel="noopener">Написать Жене в Телеграм →</a></p>
+    <div class="pills-gif"><video src="https://media.giphy.com/media/OvDTq5V3EepBS/giphy.mp4" poster="https://media.giphy.com/media/OvDTq5V3EepBS/giphy_s.gif" muted loop autoplay playsinline preload="metadata" aria-label="Морфеус протягивает красную и синюю таблетки"></video></div>
+    <a class="via" href="https://giphy.com/gifs/movie-sci-fi-the-matrix-OvDTq5V3EepBS" target="_blank" rel="noopener">via GIPHY</a>
+    <p class="pills-cap"><span class="bl">Синяя</span> — закрываешь вкладку, всё как было. <span class="r">Красная</span> — твой агент в Precomp_Null.</p>
+    <div class="pills">
+        <a class="pill-btn red" href="https://t.me/evkaurov" target="_blank" rel="noopener">Я в деле →</a>
+        <button type="button" class="pill-btn blue" id="bluePill">Не сейчас</button>
+    </div>
+    <p class="blue-note" id="blueNote" hidden>Ок, без обид. Передумаешь — напиши Жене, ссылка та же.</p>
 </div></section>
 </main>
 
@@ -265,6 +279,7 @@ html, body { height: 100%; overflow: hidden; }
     });
     window.addEventListener('resize', () => deck.scrollTo({ left: cur * deck.clientWidth }));
     set(0);
+    document.getElementById('bluePill').addEventListener('click', () => { document.getElementById('blueNote').hidden = false; });
 })();
 </script>
 </body>
