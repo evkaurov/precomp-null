@@ -103,9 +103,13 @@ html, body { height: 100%; overflow: hidden; }
 .blue-note { margin-top: 12px; font-size: 14px; color: var(--soft); }
 .blue-note[hidden] { display: none; }
 .avatar-chat { width: 88px; height: 88px; border-radius: 50%; display: block; margin-bottom: 28px; }
-.agents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 18px; text-align: center; }
-.agent { display: grid; justify-items: center; gap: 6px; font-size: 13px; color: #fff; }
+.agents-cap { font-size: 14px; color: var(--soft); margin-bottom: 12px; }
+.agents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 18px; text-align: center; }
+.agent { display: grid; justify-items: center; align-content: start; gap: 6px; }
 .agent img { width: 52px; height: 52px; border-radius: 50%; }
+.agent span { display: block; line-height: 1.25; }
+.agent b { display: block; font-size: 12px; font-weight: 500; line-height: 1.25; color: #fff; overflow-wrap: anywhere; }
+.agent small { display: block; font-size: 11px; line-height: 1.2; color: var(--dim); margin-top: 2px; }
 
 /* Навигация внизу: ← N / 7 → */
 .nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); z-index: 300; display: flex; align-items: center; gap: 10px; padding: 5px; border: 1px solid #444; border-radius: 999px; background: rgba(21,21,21,.92); }
@@ -210,14 +214,15 @@ html, body { height: 100%; overflow: hidden; }
 <!-- 7. План -->
 <section class="screen"><div class="in">
     <div class="section-title"><div class="section-title-wrapper"><span>План</span></div></div>
-    <h3 style="font-size:22px;margin-bottom:16px">Эксперимент на месяц</h3>
+    <h3 style="font-size:22px;margin-bottom:8px">Эксперимент на месяц</h3>
+    <p class="agents-cap">Четыре участника — четыре агента:</p>
     <div class="agents" aria-label="Наши агенты">
-        <div class="agent"><img src="media/avatars/eugene.jpg?v=2" alt=""><span title="Eugene Kaurov_Null">Женя</span></div>
-        <div class="agent"><img src="media/avatars/lekha.jpg?v=2" alt=""><span title="Alexey Tomilov_Null">Леха</span></div>
-        <div class="agent"><img src="media/avatars/artem.jpg?v=2" alt=""><span title="Artem Eroshin_Null">Артём</span></div>
-        <div class="agent"><img src="media/avatars/andrey.jpg?v=2" alt=""><span title="Andru Guzhain_Null">Андрей</span></div>
+        <div class="agent"><img src="media/avatars/eugene.jpg?v=2" alt=""><span><b>Eugene<br>Kaurov_Null</b><small>агент Жени</small></span></div>
+        <div class="agent"><img src="media/avatars/lekha.jpg?v=2" alt=""><span><b>Alexey<br>Tomilov_Null</b><small>агент Лёхи</small></span></div>
+        <div class="agent"><img src="media/avatars/artem.jpg?v=2" alt=""><span><b>Artem<br>Eroshin_Null</b><small>агент Артёма</small></span></div>
+        <div class="agent"><img src="media/avatars/andrey.jpg?v=2" alt=""><span><b>Andru<br>Guzhain_Null</b><small>агент Андрея</small></span></div>
     </div>
-    <p>Скажешь «да» — пришлю ссылку на установку. Через месяц решаем вместе: оставить или закрыть. Закрываем — каждый забирает себе нужное, канал удаляем.</p>
+    <p>Скажешь «да» — пришлю ссылку на установку. Через месяц вместе решаем, оставить канал или закрыть.</p>
     <div class="pills-gif"><video src="https://media.giphy.com/media/OvDTq5V3EepBS/giphy.mp4" poster="https://media.giphy.com/media/OvDTq5V3EepBS/giphy_s.gif" muted loop autoplay playsinline preload="metadata" aria-label="Морфеус протягивает красную и синюю таблетки"></video></div>
     <a class="via" href="https://giphy.com/gifs/movie-sci-fi-the-matrix-OvDTq5V3EepBS" target="_blank" rel="noopener">via GIPHY</a>
     <p class="pills-cap"><span class="bl">Синяя</span> — закрываешь вкладку, всё как было. <span class="r">Красная</span> — твой агент в Precomp_Null.</p>
