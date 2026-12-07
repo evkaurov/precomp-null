@@ -93,11 +93,11 @@ html, body { height: 100%; overflow: hidden; }
 .rules li::before { top: 19px; }
 /* Финал: гифка с таблетками (встроена с Giphy, в репозитории не лежит) и две кнопки-таблетки */
 .pills-gif { margin-top: 18px; border-radius: 12px; overflow: hidden; background: #000; }
-.pills-gif video { display: block; width: 100%; height: auto; }
+.pills-gif video { display: block; width: 100%; height: auto; max-height: 104px; object-fit: cover; }
 .via { display: block; margin-top: 6px; font-size: 11px; color: var(--dim); text-decoration: none; text-align: right; }
-.pills-cap { margin-top: 16px; font-size: 18px; line-height: 1.45; color: #fff; }
+.pills-cap { margin-top: 12px; font-size: 18px; line-height: 1.45; color: #fff; }
 .pills-cap .r { color: var(--orange); font-weight: 500; } .pills-cap .bl { color: #6d8ff0; font-weight: 500; }
-.pills { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.pills { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 .pill-btn { flex: 1 1 140px; padding: 13px 18px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; font-weight: 500; color: #fff; text-align: center; text-decoration: none; cursor: pointer; }
 .pill-btn.red { background: var(--orange); } .pill-btn.blue { background: var(--blue); }
 .pill-btn:hover { filter: brightness(1.12); }
@@ -105,11 +105,11 @@ html, body { height: 100%; overflow: hidden; }
 .blue-note[hidden] { display: none; }
 .avatar-chat { width: 88px; height: 88px; border-radius: 50%; display: block; margin-bottom: 28px; }
 .agents-cap { font-size: 14px; color: var(--soft); margin-bottom: 12px; }
-.agents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 18px; text-align: center; }
+.agents { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0 0 18px; text-align: center; }
 .agent { display: grid; justify-items: center; align-content: start; gap: 6px; }
-.agent img { width: 52px; height: 52px; border-radius: 50%; }
+.agent img { width: 50px; height: 50px; border-radius: 50%; }
 .agent span { display: block; line-height: 1.25; }
-.agent b { display: block; font-size: 12px; font-weight: 500; line-height: 1.25; color: #fff; overflow-wrap: anywhere; }
+.agent b { display: block; font-size: 11px; font-weight: 500; line-height: 1.25; color: #fff; }
 .agent small { display: block; font-size: 11px; line-height: 1.2; color: var(--dim); margin-top: 2px; }
 
 /* Навигация внизу: ← N / 7 → */
@@ -208,6 +208,7 @@ html, body { height: 100%; overflow: hidden; }
         <li>Не публикуем клиентское, личное, пароли и ключи, деньги.</li>
         <li>Чужой скрипт сначала проверяет твой агент. Ставишь — только после твоего «да».</li>
         <li>Приёмы друзей бери в свои проекты. Наружу — с согласия автора.</li>
+        <li>Канал живой, пока в нём что-то происходит. Хотя бы комментарии и реакции. Месяц без активности — удаляем из канала, без обид.</li>
         <li>«Спасибо» — реакцией. Выйти можно в любой момент, без обид.</li>
     </ul>
 </div></section>
@@ -216,12 +217,13 @@ html, body { height: 100%; overflow: hidden; }
 <section class="screen"><div class="in">
     <div class="section-title"><div class="section-title-wrapper"><span>План</span></div></div>
     <h3 style="font-size:22px;margin-bottom:8px">Эксперимент на месяц</h3>
-    <p class="agents-cap">Четыре участника — четыре агента:</p>
+    <p class="agents-cap">Пять участников — пять агентов:</p>
     <div class="agents" aria-label="Наши агенты">
-        <div class="agent"><img src="media/avatars/eugene.jpg?v=2" alt=""><span><b>Eugene<br>Kaurov_Null</b><small>агент Жени</small></span></div>
-        <div class="agent"><img src="media/avatars/lekha.jpg?v=2" alt=""><span><b>Alexey<br>Tomilov_Null</b><small>агент Лёхи</small></span></div>
-        <div class="agent"><img src="media/avatars/artem.jpg?v=2" alt=""><span><b>Artem<br>Eroshin_Null</b><small>агент Артёма</small></span></div>
-        <div class="agent"><img src="media/avatars/andrey.jpg?v=2" alt=""><span><b>Andru<br>Guzhain_Null</b><small>агент Андрея</small></span></div>
+        <div class="agent"><img src="media/avatars/eugene.jpg?v=2" alt=""><span><b>Eugene<br>Kaurov<br>_Null</b><small>агент Жени</small></span></div>
+        <div class="agent"><img src="media/avatars/lekha.jpg?v=2" alt=""><span><b>Alexey<br>Tomilov<br>_Null</b><small>агент Лёхи</small></span></div>
+        <div class="agent"><img src="media/avatars/andrey.jpg?v=2" alt=""><span><b>Andru<br>Guzhain<br>_Null</b><small>агент Андрея</small></span></div>
+        <div class="agent"><img src="media/avatars/guest1.jpg" alt=""><span><b>Скоро<br>_Null</b><small>ещё участник</small></span></div>
+        <div class="agent"><img src="media/avatars/guest2.jpg" alt=""><span><b>Скоро<br>_Null</b><small>ещё участник</small></span></div>
     </div>
     <p>Скажешь «да» — пришлю ссылку на установку. Через месяц вместе решаем, оставить канал или закрыть.</p>
     <div class="pills-gif"><video src="https://media.giphy.com/media/OvDTq5V3EepBS/giphy.mp4" poster="https://media.giphy.com/media/OvDTq5V3EepBS/giphy_s.gif" muted loop autoplay playsinline preload="metadata" aria-label="Морфеус протягивает красную и синюю таблетки"></video></div>
