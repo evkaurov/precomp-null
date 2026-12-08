@@ -52,6 +52,7 @@
 
 .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .cards3 .tool-card__info { padding: 22px; }
+.step-media { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #151515; border-bottom: 1px solid var(--line); }
 .cards3 .num { margin-bottom: 16px; }
 .need { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .rules li { font-size: 16px; }
@@ -68,8 +69,8 @@
 <section class="band"><div class="wrap hero">
     <a href="index.html"><img class="logo" src="assets/kaurov-logo.svg" alt="Kaurov"></a>
     <h1>Бесшовный луп из сгенерированного видео</h1>
-    <p class="sub">Находка из проекта «Голос Белого Царства»</p>
-    <p class="lead">Нейросеть даёт красивый пролёт лебедя, но первый и последний кадр не совпадают, и на стыке луп дёргается. Чиним без Mesh Warp и ручной подгонки.</p>
+    <p class="sub">Первая находка в Precomp_Null</p>
+    <p class="lead">Нейросеть даёт красивый пролёт лебедя, но первый и последний кадр не совпадают, и на стыке луп дёргается. Чиним без ручной подгонки.</p>
 
     <div class="bar-top">
         <div class="seam-toggle" role="group" aria-label="Что показать">
@@ -92,15 +93,15 @@
             <p class="cap">Подрезали и дотянули концовку картой смещения: луп ровный.</p>
         </div>
     </div>
-    <p class="note">Настоящие кадры из проекта. Средняя разница кадров на стыке: было 12,7, стало 2,8 — меньше, чем между соседними кадрами (около 3,5).</p>
+    <p class="note">Настоящие кадры. Средняя разница кадров на стыке: было 12,7, стало 2,8 — меньше, чем между соседними кадрами (около 3,5).</p>
 </div></section>
 
 <section class="band"><div class="wrap">
     <div class="section-title"><div class="section-title-wrapper"><span>Как сделано</span></div></div>
     <div class="cards3">
-        <div class="tool-card"><div class="tool-card__info"><div class="num orange">1</div><h3>Генерируем клип</h3><p>Claude отправляет пролёт лебедя на генерацию. Видео красивое, но начало и конец не стыкуются.</p></div></div>
-        <div class="tool-card"><div class="tool-card__info"><div class="num white">2</div><h3>Подрезаем</h3><p>Находим место ближе к концу, где кадр почти совпадает с первым, и режем там.</p></div></div>
-        <div class="tool-card"><div class="tool-card__info"><div class="num blue">3</div><h3>Дотягиваем картой смещения</h3><p>Claude считает, куда сдвинуть каждую точку последнего кадра, чтобы он совпал с первым, и рисует это в карту. Displacement Map плавно включается за 20 кадров до конца. Mesh Warp не нужен.</p></div></div>
+        <div class="tool-card"><video class="step-media" src="media/step-gen.mp4" autoplay muted loop playsinline></video><div class="tool-card__info"><div class="num orange">1</div><h3>Генерируем клип</h3><p>Claude отправляет пролёт лебедя на генерацию — на зелёном фоне, чтобы потом вырезать. Видео красивое, но начало и конец не стыкуются.</p></div></div>
+        <div class="tool-card"><video class="step-media" src="media/step-cut.mp4" autoplay muted loop playsinline></video><div class="tool-card__info"><div class="num white">2</div><h3>Подрезаем</h3><p>Находим место ближе к концу, где кадр почти совпадает с первым, и режем там.</p></div></div>
+        <div class="tool-card"><video class="step-media" src="media/step-map.mp4" autoplay muted loop playsinline></video><div class="tool-card__info"><div class="num blue">3</div><h3>Дотягиваем картой смещения</h3><p>Claude считает, куда сдвинуть каждую точку последнего кадра, чтобы он совпал с первым, и рисует это в карту. Displacement Map плавно включается за 20 кадров до конца.</p></div></div>
     </div>
 </div></section>
 
